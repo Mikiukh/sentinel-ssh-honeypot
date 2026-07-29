@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-ssh-honeypot"
+version = "1.0.0"
+description = "Honeypot SSH de baixa interatividade, sem root e com logs defensivos."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+  {name = "Pedro Ricardo Magewsck Souza"}
+]
+dependencies = [
+  "paramiko==5.0.0",
+]
+
+[project.scripts]
+sentinel-ssh = "ssh_honeypot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ssh_honeypot*"]
+
